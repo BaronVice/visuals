@@ -1,5 +1,5 @@
 // Лабораторная работа 3. Интерактивная 3D Bubble Chart в Processing (P3D).
-// Файл data/iris.csv — это панель взрослых из data_l3.csv, не цветы ириса.
+// Файл data/data_l3.csv — панель взрослых, 50 строк, те же столбцы, что в источнике.
 // X — возраст, Y — систолическое давление, Z — диастолическое давление.
 // Радиус — холестерин, цвет — Category.
 // Координаты: минимакс на 0..500. Радиус: минимакс на 8..28.
@@ -48,10 +48,10 @@ void setup() {
   overlay = createGraphics(width, height);
   sphereDetail(12);
 
-  // Читаем панель. Путь как в методичке, столбцы — из data_l3.csv.
-  Table table = loadTable("data/iris.csv", "header");
+  // Читаем панель взрослых. Имя файла совпадает с data_l3.csv.
+  Table table = loadTable("data/data_l3.csv", "header");
   if (table == null) {
-    exportError = "Не удалось прочитать data/iris.csv";
+    exportError = "Не удалось прочитать data/data_l3.csv";
     println(exportError);
     return;
   }
@@ -195,9 +195,8 @@ void drawLoadScreen() {
   overlay.textSize(18);
   overlay.text("Загрузка панели взрослых", 24, 22);
   overlay.textSize(14);
-  overlay.text("Файл data/iris.csv хранит столбцы data_l3.csv.", 24, 54);
-  overlay.text("Это не набор цветков ириса.", 24, 76);
-  overlay.text("Строк: " + viz.bubbles.length + ". Пропусков нет, дубликатов строк нет.", 24, 108);
+  overlay.text("Файл data/data_l3.csv", 24, 54);
+  overlay.text("Строк: " + viz.bubbles.length + ". Пропусков нет, дубликатов строк нет.", 24, 76);
   overlay.text("Столбцы:", 24, 140);
   int y = 164;
   for (String name : EXPECTED) {
